@@ -78,7 +78,7 @@ export const Sidebar: React.FC = () => {
           <span>Athena Platform</span>
           <span className="font-mono text-slate-400">v1.0.0</span>
         </div>
-        <span className="text-[10px] text-slate-600">36-Hour Hackathon Build</span>
+        
       </div>
     </aside>
   );
