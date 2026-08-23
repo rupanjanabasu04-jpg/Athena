@@ -4,13 +4,20 @@ from __future__ import annotations
 import os
 from collections.abc import Generator
 
+from dotenv import load_dotenv
 from sqlalchemy import create_engine
 from sqlalchemy.orm import DeclarativeBase, Session, sessionmaker
 
+load_dotenv("../.env")
 
 def database_url() -> str:
     """Return the configured database URL, with a local-safe development default."""
-    return os.getenv("DATABASE_URL", "sqlite:///./athena_dev.db")
+    url = os.getenv("DATABASE_URL", "sqlite:///./athena_dev.db")
+
+    if url.startswith("postgresql://"):
+        url = url.replace("postgresql://", "postgresql+psycopg://", 1)
+
+    return url
 
 
 def _engine_options(url: str) -> dict:
